@@ -1,0 +1,3 @@
+modelis,tikslumas_precision,jautrumas_recall,F1,TN,FP,FN,TP
+Bazinis: valandinis MAD,1.0,1.0,1.0,820,0,0,45
+Patobulintas: Isolation Forest,0.9,1.0,0.9473684210526315,815,5,0,45
