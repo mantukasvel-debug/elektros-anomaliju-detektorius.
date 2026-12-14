@@ -6,7 +6,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.metrics import precision_score, recall_score, f1_score, confusion_matrix
 from sklearn.preprocessing import StandardScaler
 
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT='/content'
 os.makedirs(os.path.join(ROOT,'data'),exist_ok=True); os.makedirs(os.path.join(ROOT,'figures'),exist_ok=True)
 rng=np.random.default_rng(42)
 n=24*120
@@ -52,3 +52,16 @@ for ax,r in zip(axs,rows):
     ax.imshow(cm,cmap='Blues');ax.set_title(r['modelis'].split(':')[0]);ax.set_xticks([0,1],['Norma','Anomalija']);ax.set_yticks([0,1],['Norma','Anomalija']);ax.set_xlabel('Prognozė');ax.set_ylabel('Tikroji klasė')
     for (i,j),v in np.ndenumerate(cm):ax.text(j,i,str(v),ha='center',va='center',color='black')
 fig.tight_layout();fig.savefig(os.path.join(ROOT,'figures','03_matricos.png'),dpi=170);plt.close(fig)
+fig.savefig(os.path.join(ROOT,'figures','03_matricos.png'),dpi=170)
+plt.close(fig)
+from IPython.display import display, Image
+
+print("1. Elektros vartojimo grafikas")
+display(Image(filename='/content/figures/01_vartojimas.png'))
+
+print("2. Modelių metrikų palyginimas")
+display(Image(filename='/content/figures/02_metrikos.png'))
+
+print("3. Klaidų matricos")
+display(Image(filename='/content/figures/03_matricos.png'))
+
